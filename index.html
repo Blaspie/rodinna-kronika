@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://*.tile.opentopomap.org https://gis.geocloud.gov.sk">
+<title>Rodinná kronika</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103d39'/%3E%3Cpath d='M16 27V7m0 11L7 9m9 9 9-9M9 27h14' stroke='%23f2cc8b' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#153e38;background:#f2f1e9;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 18px;background:radial-gradient(ellipse at 65% 28%,#fffdf5,transparent 70%),linear-gradient(125deg,#dce5da,#f7f3e7)}
+article{display:grid;grid-template-columns:42% 1fr;width:min(100%,844px);background:#fffef9;border-radius:22px;overflow:hidden;box-shadow:0 25px 65px #11362f1a,0 3px 8px #11362f0d;outline:1px solid #163e3112}
+.art{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#21564b,#103c37 76%);position:relative}
+.art:after{content:"";position:absolute;inset:14px;border:1px solid #e8cc8a55;border-radius:11px 1px 1px 11px}
+.art svg{width:100%;height:auto;max-height:430px}
+section{padding:60px clamp(36px,6vw,65px) 48px;align-self:center}
+.tag{display:flex;align-items:center;gap:12px;color:#865e2f;font-weight:650;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.tag:before{content:"";width:30px;height:1px;background:#b98c4e}
+h1{font:normal clamp(31px,4.6vw,43px)/1.12 Georgia,serif;letter-spacing:-1.35px;margin:12px 0}
+p{color:#516c65;margin:0;font-size:15px}
+form{margin-top:30px}
+label{font-size:14px;font-weight:600}
+.field{position:relative;margin:7px 0 16px}
+button,input{font:inherit;color:inherit;border:0;border-radius:9px}
+input{background:#fff;border:1px solid #aebfb5;padding:0 48px 0 14px;height:50px;width:100%;letter-spacing:.04em}
+input[aria-invalid=true]{border-color:#ad503a}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+:focus-visible{outline:3px solid #cd9446;outline-offset:3px}
+button svg,small svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}
+#show{background:transparent;position:absolute;right:5px;top:5px;width:40px;height:40px;color:#526b61}
+#show:hover{background:#ecf0ea}
+#show[aria-pressed=false] path:last-child{display:none}
+#open{width:100%;height:50px;color:#fffdf6;background:#145148}
+#open:hover{background:#0d3934}
+#open:disabled{opacity:.85;cursor:progress}
+#open:disabled svg{display:none}
+#status{font-size:14px;color:#963c26;margin:12px 0 0}
+#status:empty{display:none}
+small{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#5a726b;margin-top:24px}
+small svg{width:16px;height:16px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee}
+@media(max-width:700px){
+ main{padding:18px 14px}article{grid-template-columns:100%;max-width:440px;border-radius:17px}
+ .art svg{height:clamp(128px,25vh,192px);padding:10px 0}
+ .art:after{inset:9px;border-radius:9px 9px 0 0}
+ section{padding:30px clamp(22px,7vw,38px)}h1{font-size:clamp(29px,8.7vw,38px)}
+ form{margin-top:22px}small{font-size:12px;margin-top:18px}
+}
+@media(max-height:500px) and (max-width:700px){.art{display:none}}
+</style>
+</head>
+<body>
+<main id="cover">
+<article>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e8c68a" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="sprig" fill="#e8c68a" stroke-width=".7">
+   <path d="M0 0Q-1-22 0-35M0-12Q-15-13-16-26Q-1-23 0-12M0-20Q2-31 13-34Q13-24 0-20M0-32Q-8-43 0-54Q8-43 0-32"/>
+  </g>
+  <g id="bough">
+   <path d="M0 0C0-20-10-28-25-37M0-10C0-28 1-33 10-48" stroke-width="2.1"/>
+   <use href="#sprig" transform="translate(-23 -36) rotate(-54) scale(.8)"/>
+   <use href="#sprig" transform="translate(9 -46) rotate(25) scale(.83)"/>
+   <circle cx="-10" cy="-39" r="3.3"/>
+  </g>
+  <g id="half">
+   <path d="M177 285C183 257 182 225 157 204C130 179 110 192 88 159M155 203Q125 180 131 139M179 243C182 208 173 190 151 170" stroke-width="5"/>
+   <path d="M178 256C166 225 138 227 107 215Q88 209 80 192M144 224Q117 227 104 239M164 213Q144 204 117 204M176 198Q175 172 162 150" stroke-width="2.5"/>
+   <use href="#bough" transform="translate(131 145) rotate(-20) scale(.87)"/>
+   <use href="#bough" transform="translate(91 163) rotate(-22) scale(.67)"/>
+   <use href="#bough" transform="translate(84 197) rotate(-46) scale(.62)"/>
+   <use href="#sprig" transform="translate(109 236) rotate(-113) scale(.86)"/>
+   <use href="#sprig" transform="translate(121 228) rotate(-156) scale(.68)"/>
+   <use href="#sprig" transform="translate(118 204) rotate(-66) scale(.52)"/>
+   <use href="#sprig" transform="translate(153 172) rotate(-27) scale(.67)"/>
+   <use href="#sprig" transform="translate(163 152) rotate(-12) scale(.94)"/>
+   <path d="M180 268Q170 295 129 298Q90 302 68 288M166 292Q157 302 129 307Q104 311 101 320M177 287Q165 310 150 316Q131 323 128 337M153 315Q148 326 149 334M178 285Q169 309 169 322" stroke-width="2"/>
+   <path d="M111 299Q96 303 85 298M139 307Q126 321 111 325M165 304Q151 308 137 316M107 294Q130 290 139 283M162 294Q160 284 140 289"/>
+   <g fill="#e8c68a"><circle cx="131" cy="254" r="3"/><circle cx="153" cy="269" r="2"/><circle cx="76" cy="226" r="2"/><circle cx="108" cy="114" r="2"/><circle cx="94" cy="177" r="2.5"/></g>
+  </g>
+ </defs>
+ <path d="M49 271a151 151 0 1 1 262 0M58 271a143 143 0 1 1 244 0" opacity=".46"/>
+ <path d="M180 12l4 14 12 4-12 4-4 14-4-14-12-4 12-4zM180 342l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e8c68a"/>
+ <use href="#half"/><use href="#half" transform="translate(360 0) scale(-1 1)"/>
+ <path d="M180 299V109" stroke-width="2.7"/>
+ <use href="#sprig" transform="translate(180 121) scale(1.05)"/>
+ <path d="M180 173Q185 178 180 184Q175 178 180 173M180 292V328M141 354H94M219 354H266"/>
+</svg>
+</div>
+<section>
+ <div class="tag">Súkromný prístup</div>
+ <h1>Rodinná kronika</h1>
+ <p>Na prezeranie rodokmeňa a mapy potrebuješ spoločné heslo od rodiny.</p>
+ <form id="form" autocomplete="off">
+  <label for="password">Rodinné heslo</label>
+  <div class="field">
+   <input id="password" type="password" autocomplete="off" spellcheck="false" autocorrect="off" required aria-describedby="status">
+   <button id="show" type="button" aria-label="Zobraziť heslo" aria-pressed="false" title="Zobraziť heslo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.25"/><path d="M3 3L21 21"/></svg>
+   </button>
+  </div>
+  <button id="open"><span>Odomknúť rodokmeň</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  <p id="status" role="alert"></p>
+  <noscript>Na odomknutie potrebuješ zapnutý JavaScript.</noscript>
+ </form>
+ <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Heslo sa nikam neodosiela.</small>
+</section>
+</article>
+</main>
+<iframe hidden id="tree" title="Rodokmeň a mapa" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer"></iframe>
+<script>
+const $ = id => document.getElementById(id);
+const input = $('password'), button = $('open'), frame = $('tree');
+const hash = 'eBzPFaT1uAhmEgu7SmWUTl8eB+DalQLfAU6d2ThODj8=';
+let data;
+function showPassword(show) {
+ input.type = show ? 'text' : 'password';
+ $('show').setAttribute('aria-pressed', show);
+ $('show').title = show ? 'Skryť heslo' : 'Zobraziť heslo';
+ $('show').setAttribute('aria-label', $('show').title);
+}
+$('show').onclick = () => showPassword(input.type === 'password');
+input.oninput = () => {
+ input.removeAttribute('aria-invalid');
+ $('status').textContent = '';
+};
+function lock() {
+ frame.hidden = true;
+ if (frame.hasAttribute('srcdoc')) {
+  frame.remove();
+  frame.removeAttribute('srcdoc');
+  document.body.append(frame);
+ }
+ $('cover').hidden = false;
+ input.value = '';
+ showPassword(false);
+ input.oninput();
+}
+window.addEventListener('message', e => {
+ if (e.source === frame.contentWindow && e.data === 'zamknut') {
+  lock();
+  input.focus();
+ }
+});
+window.addEventListener('pagehide', lock);
+async function load() {
+ const response = await fetch('kronika.bin?v=' + encodeURIComponent(hash.slice(0,12)), {
+  mode:'same-origin', credentials:'omit', redirect:'error', integrity:'sha256-' + hash
+ });
+ if (!response.ok) throw new Error();
+ return new Uint8Array(await response.arrayBuffer());
+}
+$('form').onsubmit = async e => {
+ e.preventDefault();
+ if (button.disabled) return;
+ if (!window.crypto?.subtle || !window.DecompressionStream) {
+  $('status').textContent = 'Otvor stránku cez HTTPS v aktuálnom prehliadači.';
+  return;
+ }
+ const secret = input.value.toUpperCase().replace(/[\s\u2010-\u2015-]/g, '');
+ const label = button.firstElementChild;
+ button.disabled = input.disabled = $('show').disabled = true;
+ $('status').textContent = '';
+ showPassword(false);
+ let error = 'Rodokmeň sa nepodarilo stiahnuť. Skontroluj pripojenie a obnov stránku.';
+ try {
+  label.textContent = 'Načítavam rodokmeň…';
+  data ??= await load();
+  label.textContent = 'Odomykám…';
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:data.slice(0,16), iterations:600000, hash:'SHA-256'},
+   raw, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  error = 'Heslo nesedí. Skontroluj ho a skús to znova.';
+  const zipped = await crypto.subtle.decrypt({name:'AES-GCM', iv:data.slice(16,28)}, key, data.subarray(28));
+  error = 'Rodokmeň sa nepodarilo otvoriť. Obnov stránku a skús to znova.';
+  const stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const html = await new Response(stream).text();
+  if (!input.value) return;
+  input.value = '';
+  data = null;
+  $('cover').hidden = true;
+  frame.hidden = false;
+  frame.srcdoc = html;
+  frame.focus();
+ } catch {
+  $('status').textContent = error;
+  input.setAttribute('aria-invalid', 'true');
+ } finally {
+  button.disabled = input.disabled = $('show').disabled = false;
+  label.textContent = 'Odomknúť rodokmeň';
+  if (frame.hidden) { input.focus(); input.select(); }
+ }
+};
+</script>
+</body>
+</html>
