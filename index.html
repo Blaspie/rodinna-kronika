@@ -52,11 +52,16 @@ small svg{width:16px;height:16px}
 #back{margin-right:auto}
 #relock{margin-left:auto}
 #reader{flex:1;min-height:0;border:0;width:100%}
-@media(max-width:680px){
+@media(max-width:800px){
  #reading nav{padding:8px;gap:4px;justify-content:space-between}
  #reading a{padding:8px 5px;text-align:center;line-height:1.2;font-size:13px}
  #reading button{padding:9px;margin:0}
  #reading button span{display:none}
+}
+@media(max-width:375px){
+ #reading nav{padding:5px;gap:2px}
+ #reading a{font-size:12px;padding:8px 3px}
+ #reading button{padding:6px}
 }
 #tree{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee}
 @media(max-width:700px){
@@ -111,7 +116,7 @@ small svg{width:16px;height:16px}
 <section>
  <div class="tag">Súkromný prístup</div>
  <h1>Rodinná kronika</h1>
- <p>Rodokmeň, mapu aj články o priezvisku otvoríš spoločným rodinným heslom.</p>
+ <p>Rodokmeň, mapu aj články otvoríš spoločným rodinným heslom.</p>
  <form id="form" autocomplete="off">
   <label for="password">Rodinné heslo</label>
   <div class="field">
@@ -129,13 +134,14 @@ small svg{width:16px;height:16px}
 </article>
 </main>
 <iframe hidden id="tree" title="Rodokmeň a mapa" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer"></iframe>
-<dialog id="reading" aria-label="Články o priezvisku">
+<dialog id="reading" aria-label="Články kroniky">
  <nav aria-label="Rodinná kronika">
   <button id="back" aria-label="Späť na rodokmeň" title="Späť na rodokmeň">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><span>Rodokmeň</span>
   </button>
   <a href="#povod">Pôvod priezviska</a>
   <a href="#zmienky">Najstaršie zmienky</a>
+  <a href="#nevesty">Sobáše</a>
   <button id="relock" aria-label="Zamknúť kroniku" title="Zamknúť kroniku">
    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Zamknúť</span>
   </button>
@@ -145,7 +151,7 @@ small svg{width:16px;height:16px}
 <script>
 const $ = id => document.getElementById(id);
 const input = $('password'), button = $('open'), frame = $('tree');
-const hash = 'usSabyNTLmRZy3ROorkdJ+Kz8VqdIo2fyq7Yo6iVEZQ=';
+const hash = 'AKQQzcycnjFjwjnv2zUu4mEa5rgxm27n6sc/FQNX2kU=';
 let data;
 function showPassword(show) {
  input.type = show ? 'text' : 'password';
@@ -169,7 +175,7 @@ function clearFrame(el) {
 }
 function route() {
  if (!articles) return;
- const selected = location.hash === '#povod' || location.hash === '#zmienky';
+ const selected = Object.hasOwn(articles, location.hash.slice(1));
  clearFrame(reader);
  if (!selected) {
   reading.close();
@@ -212,7 +218,7 @@ window.addEventListener('message', e => {
  } else if (articles && e.source === frame.contentWindow && e.data === 'strom-pripraveny' && location.hash === '#najstarsie') {
   route();
  } else if (articles && (e.source === frame.contentWindow || e.source === reader.contentWindow) &&
-            ['#povod','#zmienky','#najstarsie'].includes(e.data)) {
+            ['#povod','#zmienky','#nevesty','#najstarsie'].includes(e.data)) {
   location.hash = e.data;
  }
 });
@@ -248,13 +254,13 @@ $('form').onsubmit = async e => {
   const zipped = await crypto.subtle.decrypt({name:'AES-GCM', iv:data.slice(16,28)}, key, data.subarray(28));
   error = 'Rodokmeň sa nepodarilo otvoriť. Obnov stránku a skús to znova.';
   const stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const {strom, povod, zmienky} = await new Response(stream).json();
+  const {strom, ...chapters} = await new Response(stream).json();
   if (!input.value) return;
   input.value = '';
   data = null;
   $('cover').hidden = true;
   frame.hidden = false;
-  articles = {povod, zmienky};
+  articles = chapters;
   frame.srcdoc = strom;
   frame.focus();
   route();
