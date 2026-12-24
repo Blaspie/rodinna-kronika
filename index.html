@@ -145,7 +145,7 @@ small svg{width:16px;height:16px}
 <script>
 const $ = id => document.getElementById(id);
 const input = $('password'), button = $('open'), frame = $('tree');
-const hash = 'Uivx/Y2N56cCO1b80ouFh0FHSF0CMocKwnDDhuUUtFk=';
+const hash = 'ivZWSq/EiEvsIz64u8zfAqe4YMtP4KARDiFsh9/J3lw=';
 let data;
 function showPassword(show) {
  input.type = show ? 'text' : 'password';
@@ -173,6 +173,7 @@ function route() {
  clearFrame(reader);
  if (!selected) {
   reading.close();
+  if (location.hash === '#najstarsie') frame.contentWindow.postMessage('#najstarsie','*');
   return;
  }
  for (const link of reading.querySelectorAll('a')) {
@@ -208,8 +209,10 @@ window.addEventListener('message', e => {
  if (e.source === frame.contentWindow && e.data === 'zamknut') {
   lock();
   input.focus();
+ } else if (articles && e.source === frame.contentWindow && e.data === 'strom-pripraveny' && location.hash === '#najstarsie') {
+  route();
  } else if (articles && (e.source === frame.contentWindow || e.source === reader.contentWindow) &&
-            (e.data === '#povod' || e.data === '#zmienky')) {
+            ['#povod','#zmienky','#najstarsie'].includes(e.data)) {
   location.hash = e.data;
  }
 });
