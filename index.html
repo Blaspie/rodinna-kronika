@@ -42,7 +42,23 @@ button svg,small svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-line
 #status:empty{display:none}
 small{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#5a726b;margin-top:24px}
 small svg{width:16px;height:16px}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee}
+#reading{background:#edeee6;border:0;padding:0;inset:0;margin:0;width:100vw;height:100dvh;max-height:none;max-width:none}
+#reading[open]{display:flex;flex-direction:column}
+#reading nav{display:flex;gap:12px;align-items:center;padding:11px 22px;background:#103d39;color:white}
+#reading button{padding:9px 12px;color:inherit;background:transparent;border:1px solid #ffffff52;font-size:14px}
+#reading button:hover,#reading a:hover{background:#ffffff1a}
+#reading a{padding:8px 14px;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;color:#f6e8cd}
+#reading a[aria-current]{background:#f4d396;color:#103d39}
+#back{margin-right:auto}
+#relock{margin-left:auto}
+#reader{flex:1;min-height:0;border:0;width:100%}
+@media(max-width:680px){
+ #reading nav{padding:8px;gap:4px;justify-content:space-between}
+ #reading a{padding:8px 5px;text-align:center;line-height:1.2;font-size:13px}
+ #reading button{padding:9px;margin:0}
+ #reading button span{display:none}
+}
+#tree{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee}
 @media(max-width:700px){
  main{padding:18px 14px}article{grid-template-columns:100%;max-width:440px;border-radius:17px}
  .art svg{height:clamp(128px,25vh,192px);padding:10px 0}
@@ -95,7 +111,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee
 <section>
  <div class="tag">Súkromný prístup</div>
  <h1>Rodinná kronika</h1>
- <p>Na prezeranie rodokmeňa a mapy potrebuješ spoločné heslo od rodiny.</p>
+ <p>Rodokmeň, mapu aj články o priezvisku otvoríš spoločným rodinným heslom.</p>
  <form id="form" autocomplete="off">
   <label for="password">Rodinné heslo</label>
   <div class="field">
@@ -113,10 +129,23 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5ee
 </article>
 </main>
 <iframe hidden id="tree" title="Rodokmeň a mapa" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer"></iframe>
+<dialog id="reading" aria-label="Články o priezvisku">
+ <nav aria-label="Rodinná kronika">
+  <button id="back" aria-label="Späť na rodokmeň" title="Späť na rodokmeň">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><span>Rodokmeň</span>
+  </button>
+  <a href="#povod">Pôvod priezviska</a>
+  <a href="#zmienky">Najstaršie zmienky</a>
+  <button id="relock" aria-label="Zamknúť kroniku" title="Zamknúť kroniku">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Zamknúť</span>
+  </button>
+ </nav>
+ <iframe id="reader" title="Článok" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="no-referrer"></iframe>
+</dialog>
 <script>
 const $ = id => document.getElementById(id);
 const input = $('password'), button = $('open'), frame = $('tree');
-const hash = 'eBzPFaT1uAhmEgu7SmWUTl8eB+DalQLfAU6d2ThODj8=';
+const hash = 'Uivx/Y2N56cCO1b80ouFh0FHSF0CMocKwnDDhuUUtFk=';
 let data;
 function showPassword(show) {
  input.type = show ? 'text' : 'password';
@@ -129,13 +158,47 @@ input.oninput = () => {
  input.removeAttribute('aria-invalid');
  $('status').textContent = '';
 };
-function lock() {
- frame.hidden = true;
- if (frame.hasAttribute('srcdoc')) {
-  frame.remove();
-  frame.removeAttribute('srcdoc');
-  document.body.append(frame);
+const reading = $('reading'), reader = $('reader');
+let articles;
+function clearFrame(el) {
+ if (!el.hasAttribute('srcdoc')) return;
+ const container = el.parentElement;
+ el.remove();
+ el.removeAttribute('srcdoc');
+ container.append(el);
+}
+function route() {
+ if (!articles) return;
+ const selected = location.hash === '#povod' || location.hash === '#zmienky';
+ clearFrame(reader);
+ if (!selected) {
+  reading.close();
+  return;
  }
+ for (const link of reading.querySelectorAll('a')) {
+  if (link.hash === location.hash) {
+   link.setAttribute('aria-current','page');
+   reader.title = link.textContent;
+  } else link.removeAttribute('aria-current');
+ }
+ reader.srcdoc = articles[location.hash.slice(1)];
+ if (!reading.open) reading.showModal();
+ reader.focus();
+}
+function backToTree() {
+ history.replaceState(null, '', location.pathname + location.search);
+ route();
+}
+$('back').onclick = backToTree;
+reading.oncancel = e => { e.preventDefault(); backToTree() };
+$('relock').onclick = lock;
+window.addEventListener('hashchange', route);
+function lock() {
+ articles = null;
+ reading.close();
+ clearFrame(reader);
+ frame.hidden = true;
+ clearFrame(frame);
  $('cover').hidden = false;
  input.value = '';
  showPassword(false);
@@ -145,6 +208,9 @@ window.addEventListener('message', e => {
  if (e.source === frame.contentWindow && e.data === 'zamknut') {
   lock();
   input.focus();
+ } else if (articles && (e.source === frame.contentWindow || e.source === reader.contentWindow) &&
+            (e.data === '#povod' || e.data === '#zmienky')) {
+  location.hash = e.data;
  }
 });
 window.addEventListener('pagehide', lock);
@@ -179,14 +245,16 @@ $('form').onsubmit = async e => {
   const zipped = await crypto.subtle.decrypt({name:'AES-GCM', iv:data.slice(16,28)}, key, data.subarray(28));
   error = 'Rodokmeň sa nepodarilo otvoriť. Obnov stránku a skús to znova.';
   const stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const html = await new Response(stream).text();
+  const {strom, povod, zmienky} = await new Response(stream).json();
   if (!input.value) return;
   input.value = '';
   data = null;
   $('cover').hidden = true;
   frame.hidden = false;
-  frame.srcdoc = html;
+  articles = {povod, zmienky};
+  frame.srcdoc = strom;
   frame.focus();
+  route();
  } catch {
   $('status').textContent = error;
   input.setAttribute('aria-invalid', 'true');
